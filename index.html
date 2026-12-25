@@ -3,11 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="data:,">
 <title>Hi-Bit Demo</title>
-  <script type="module" crossorigin src="./assets/index-CHDYHqpc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B1-wAEAD.css">
+<!-- All of the loading screen that has to be there before any other file: written into the page itself, so there is never a white one. src/loader.js takes it over. -->
+<style>@font-face{font-family:"Jersey 10";font-style:normal;font-weight:400;font-display:block;src:url(./assets/jersey-10-latin-400-normal-DrL73VYW.woff2)format("woff2")}html{background:var(--page,#0b0c10);color-scheme:dark}#loader{--tint:#cfd6e2;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--tint) 9%, transparent), transparent 46vmax) var(--page,#0b0c10);opacity:1;color:var(--tint);place-content:center;justify-items:center;font:34px/34px "Jersey 10",monospace;transition:opacity .12s;display:grid;position:fixed;inset:0}#loader.out{opacity:0;transition:opacity .4s .12s}#loader .thing{aspect-ratio:1;width:min(360px,62vw,46vh);position:relative}#loader .shade{background:var(--tint);opacity:.13;-webkit-mask:var(--cover) center / contain no-repeat;mask:var(--cover) center / contain no-repeat;position:absolute;inset:0}#loader .rise,#loader .rise i{position:absolute;inset:0}#loader .rise{overflow:hidden;transform:translateY(100%)}#loader .rise i{background:var(--cover) center / contain no-repeat;image-rendering:pixelated;transform:translateY(-100%)}#loader b{margin-top:14px;font-weight:400}#loader .way{border:1px solid color-mix(in srgb, var(--tint) 30%, transparent);width:236px;height:14px;margin-top:16px;padding:3px;position:relative}#loader .way span{height:100%;display:block;position:relative;overflow:hidden}#loader .way span:after{content:"";background:repeating-linear-gradient(90deg, transparent 0 17px, var(--page,#0b0c10) 17px 20px);position:absolute;inset:0}#loader .way i{background:var(--tint);position:absolute;inset:0;transform:translate(-101%)}#loader button{border:1px solid var(--tint);color:inherit;cursor:pointer;background:0 0;margin-top:18px;padding:8px 18px 10px;font:24px/24px "Jersey 10",monospace;display:none}#loader.failed .way{display:none}#loader.failed button{pointer-events:auto;display:block}@media (height<=520px){#loader{padding-top:60px}#loader .thing{width:34vh}}</style>
+  <script type="module" crossorigin src="./assets/index-C_NIEY0h.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C9zUTyLH.css">
 </head>
 <body>
+<div id="loader" role="status"><div class="thing"><div class="shade"></div><div class="rise"><i></i></div></div><b></b><div class="way"><span><i></i></span></div><button type="button">Could not load. Try again</button></div>
+<script>
+// filled in by vite.config.js from every src/flat/<id>/meta.js
+(function (all) {
+  var box = document.getElementById('loader'), root = document.documentElement, rise = box.querySelector('.rise'), pic = rise.firstChild, bar = box.querySelector('.way i');
+  var L = window.__loader = {
+    box: box,
+    show: function (w) {
+      root.style.setProperty('--page', w.page || '#17181a'); document.querySelector('meta[name=theme-color]').content = w.page || '#17181a'; box.style.setProperty('--tint', w.tint);
+      box.style.setProperty('--cover', 'url("' + new URL('covers/' + w.id + '-s.webp', document.baseURI) + '")'); box.querySelector('b').textContent = w.name; box.className = ''; L.to(0, 0); box.offsetWidth;
+    },
+    // goes on towards p (0 to 1) for so many seconds, slower and slower
+    to: function (p, seconds) { [[rise, 'Y', 1 - p], [pic, 'Y', p - 1], [bar, 'X', (p - 1) * 1.01]].forEach(function (a) { a[0].style.transition = seconds ? 'transform ' + seconds + 's cubic-bezier(.2, .6, .3, 1)' : 'none'; a[0].style.transform = 'translate' + a[1] + '(' + a[2] * 100 + '%)'; }); }
+  };
+  var id = location.hash.slice(1), w = all.filter(function (a) { return a.id === id; })[0] || all[0]; L.show(w); L.to(0.35, 5);
+  box.querySelector('button').onclick = function () { location.reload(); };
+})([{"id":"katana","name":"Sakura Katana","tint":"#ffc3d5","page":"#110e12"},{"id":"pistol","name":"Hornet","tint":"#ffd76a","page":"#0e1013"},{"id":"f35","name":"F-35 Lightning","tint":"#a9d4f5","page":"#0c0f14"},{"id":"frost","name":"Frostbrand","tint":"#b9e6f3","page":"#0b0e15"}]);
+</script>
 </body>
 </html>
