@@ -8,8 +8,8 @@
 <title>Hi-Bit Demo</title>
 <!-- All of the loading screen that has to be there before any other file: written into the page itself, so there is never a white one. src/loader.js takes it over. -->
 <style>@font-face{font-family:"Jersey 10";font-style:normal;font-weight:400;font-display:block;src:url(./assets/jersey-10-latin-400-normal-DrL73VYW.woff2)format("woff2")}html{background:var(--page,#0b0c10);color-scheme:dark}#loader{--tint:#cfd6e2;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--tint) 9%, transparent), transparent 46vmax) var(--page,#0b0c10);opacity:1;color:var(--tint);place-content:center;justify-items:center;font:34px/34px "Jersey 10",monospace;transition:opacity .12s;display:grid;position:fixed;inset:0}#loader.out{opacity:0;transition:opacity .4s .12s}#loader .thing{aspect-ratio:1;width:min(360px,62vw,46vh);position:relative}#loader .shade{background:var(--tint);opacity:.13;-webkit-mask:var(--cover) center / contain no-repeat;mask:var(--cover) center / contain no-repeat;position:absolute;inset:0}#loader .rise,#loader .rise i{position:absolute;inset:0}#loader .rise{overflow:hidden;transform:translateY(100%)}#loader .rise i{background:var(--cover) center / contain no-repeat;image-rendering:pixelated;transform:translateY(-100%)}#loader b{margin-top:14px;font-weight:400}#loader .way{border:1px solid color-mix(in srgb, var(--tint) 30%, transparent);width:236px;height:14px;margin-top:16px;padding:3px;position:relative}#loader .way span{height:100%;display:block;position:relative;overflow:hidden}#loader .way span:after{content:"";background:repeating-linear-gradient(90deg, transparent 0 17px, var(--page,#0b0c10) 17px 20px);position:absolute;inset:0}#loader .way i{background:var(--tint);position:absolute;inset:0;transform:translate(-101%)}#loader button{border:1px solid var(--tint);color:inherit;cursor:pointer;background:0 0;margin-top:18px;padding:8px 18px 10px;font:24px/24px "Jersey 10",monospace;display:none}#loader.failed .way{display:none}#loader.failed button{pointer-events:auto;display:block}@media (height<=520px){#loader{padding-top:60px}#loader .thing{width:34vh}}</style>
-  <script type="module" crossorigin src="./assets/index-BVKjC9XV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-QXNFAJSc.css">
+  <script type="module" crossorigin src="./assets/index-C17h3l45.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DrVgkhfx.css">
 </head>
 <body>
 <div id="loader" role="status"><div class="thing"><div class="shade"></div><div class="rise"><i></i></div></div><b></b><div class="way"><span><i></i></span></div><button type="button">Could not load. Try again</button></div>
@@ -28,7 +28,7 @@
   };
   var id = location.hash.slice(1), w = all.filter(function (a) { return a.id === id; })[0] || all[0]; L.show(w); L.to(0.35, 5);
   box.querySelector('button').onclick = function () { location.reload(); };
-})([{"id":"katana","name":"Sakura Katana","tint":"#ffc3d5","page":"#110e12"},{"id":"pistol","name":"Hornet","tint":"#ffd76a","page":"#0e1013"},{"id":"f35","name":"F-35 Lightning","tint":"#a9d4f5","page":"#0c0f14"},{"id":"frost","name":"Frostbrand","tint":"#b9e6f3","page":"#0b0e15"},{"id":"singularity","name":"Singularity","tint":"#c9a2ff","page":"#0a0813"},{"id":"magma","name":"Magma Axe","tint":"#ffb066","page":"#0c0808"},{"id":"slime","name":"Slime Maul","tint":"#a6ec5a","page":"#080c0a"}]);
+})([{"id":"katana","name":"Sakura Katana","tint":"#ffc3d5","page":"#110e12"},{"id":"frost","name":"Frostbrand","tint":"#b9e6f3","page":"#0b0e15"},{"id":"singularity","name":"Singularity","tint":"#c9a2ff","page":"#0a0813"},{"id":"magma","name":"Magma Axe","tint":"#ffb066","page":"#0c0808"},{"id":"slime","name":"Slime Maul","tint":"#a6ec5a","page":"#080c0a"}]);
 </script>
 </body>
 </html>

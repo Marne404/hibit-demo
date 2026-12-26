@@ -3,7 +3,7 @@ These terms cover only those parts, not the rest of the project (see LICENSE).
 
 ==============================================================================
 dotta-experiments by aimrdy  -  https://github.com/aimrdy/dotta-experiments
-The Sakura Katana, the Hornet pistol, the F-35, their sounds, and the engine and
+The Sakura Katana, the Hornet pistol and the F-35 (no longer shown), and the engine and
 page code that all objects are built on
 ==============================================================================
 
